@@ -179,8 +179,6 @@ init
 
 directories_create
 
-mv "${HOME}/.rustup" "${XDG_DATA_HOME}/rustup"
-mv "${HOME}/.cargo" "${XDG_DATA_HOME}/cargo"
 
 if [ -n "${SSH_KEY_PASS}" ]; then
     ssh-keygen -q -f ~/.ssh/main -N "${SSH_KEY_PASS}"
@@ -202,7 +200,8 @@ apt_setup
 deb_packages_install
 deb_cleanup
 
-sudo apt-get -y purge yt-dlp
+mv "${HOME}/.rustup" "${XDG_DATA_HOME}/rustup"
+mv "${HOME}/.cargo" "${XDG_DATA_HOME}/cargo"
 
 opt_install
 

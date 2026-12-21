@@ -52,6 +52,7 @@ gcc
 clang
 g++
 golang
+rustup
 python3-full
 perl
 build-essential
