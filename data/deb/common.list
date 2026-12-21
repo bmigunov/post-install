@@ -9,7 +9,6 @@ pkexec
 aptitude
 composer
 npm
-snapd
 flatpak
 python3-pip
 luarocks

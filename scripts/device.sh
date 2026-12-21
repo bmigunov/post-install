@@ -10,7 +10,6 @@
 
 
 source $(dirname "${0}")"/deb.sh"
-source $(dirname "${0}")"/snap.sh"
 source $(dirname "${0}")"/flatpak.sh"
 source $(dirname "${0}")"/npm.sh"
 source $(dirname "${0}")"/opt.sh"
@@ -65,8 +64,6 @@ function device_setup()
     sources_get device
 
     deb_packages_install device
-
-    snap_packages_install device
 
     flatpak_remotes_add device
     flatpak_packages_install device
