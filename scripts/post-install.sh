@@ -150,7 +150,6 @@ function init()
     source $(dirname "$0")"/configs.sh"
     source $(dirname "$0")"/apt.sh"
     source $(dirname "$0")"/deb.sh"
-    source $(dirname "$0")"/npm.sh"
     source $(dirname "$0")"/opt.sh"
     source $(dirname "$0")"/bladerf.sh"
     source $(dirname "$0")"/fonts.sh"
@@ -205,8 +204,6 @@ deb_packages_install
 deb_cleanup
 
 sudo apt-get -y purge yt-dlp
-
-npm_packages_install
 
 opt_install
 

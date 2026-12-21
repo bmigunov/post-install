@@ -10,7 +10,6 @@
 
 
 source $(dirname "${0}")"/deb.sh"
-source $(dirname "${0}")"/npm.sh"
 source $(dirname "${0}")"/opt.sh"
 source $(dirname "${0}")"/sources.sh"
 
@@ -63,8 +62,6 @@ function device_setup()
     sources_get device
 
     deb_packages_install device
-
-    npm_packages_install device
 
     opt_install device
 

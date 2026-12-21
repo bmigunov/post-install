@@ -8,7 +8,6 @@ polkitd
 pkexec
 aptitude
 composer
-npm
 python3-pip
 luarocks
 ncdu
