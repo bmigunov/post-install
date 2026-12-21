@@ -179,7 +179,6 @@ init
 
 directories_create
 
-curl https://sh.rustup.rs -sSf | sh
 mv "${HOME}/.rustup" "${XDG_DATA_HOME}/rustup"
 mv "${HOME}/.cargo" "${XDG_DATA_HOME}/cargo"
 
@@ -217,8 +216,6 @@ device_setup
 
 sudo update-alternatives --set java \
                          /usr/lib/jvm/temurin-21-jdk-amd64/bin/java
-
-rustup component add rust-src
 
 sudo sensors-detect
 
