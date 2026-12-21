@@ -3,18 +3,6 @@
 
 
 
-function mutt_accounts_obtain()
-{
-    echo "${FUNCNAME}()" | systemd-cat -p debug -t $0
-
-    if [ -n ${MUTT_ACCOUNTS_GPG_REMOTE} ]; then
-        wget -O "${XDG_CONFIG_HOME}/mutt/accounts.gpg" "${MUTT_ACCOUNTS_GPG_REMOTE}"
-    else
-        echo "${FUNCNAME}() issue: accounts.gpg link is not provided" | \
-        systemd-cat -p warning -t $0
-    fi
-}
-
 function configs_install()
 {
     echo "${FUNCNAME}()" | systemd-cat -p debug -t $0
@@ -27,8 +15,6 @@ function configs_install()
     sudo cp --backup=none -rv \
             "${LXD_SRC_DIR}/bmigunov/luxdesk-configs/sparse/etc/ly" "/etc" | \
     systemd-cat -p info -t $0
-
-    mutt_accounts_obtain
 
     touch "${XDG_CONFIG_HOME}/dosbox/dosbox.conf"
 

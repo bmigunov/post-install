@@ -11,27 +11,23 @@
 
 export NO_GUI=0
 export GITHUB_KEY_RW_TOKEN=
-export MUTT_ACCOUNTS_GPG_REMOTE=
 export CURRENT_USER=$(id -run)
 SSH_KEY_PASS=""
 
-REQUIRED_OS_NAME="Linux"
-REQUIRED_DISTRO_NAME="Debian"
+TARGET_OS_NAME="Linux"
+TARGET_DISTRO_NAME="Debian"
 
 LONGOPT_HELP="--help"
 SHORTOPT_HELP="-h"
 LONGOPT_NO_GUI="--no_gui"
 LONGOPT_KEY_RW_TOKEN="--key_rw_token"
 LONGOPT_SSH_KEY_PASS="--ssh_key_pass"
-LONGOPT_MUTT_ACCOUNTS_REMOTE="--mutt_accounts_remote"
 
 USAGE="post-install.sh\nA script to set up a freshly installed system.\n\t\
 ${LONGOPT_HELP}, ${SHORTOPT_HELP}: Print help message.\n\t${LONGOPT_NO_GUI}: \
 Do not install GUI applications and X server.\n\t${LONGOPT_KEY_RW_TOKEN}: \
 GitHub personal access token to read and write public keys.\n\t\
-${LONGOPT_SSH_KEY_PASS}: New SSH key passphrase.\n\t\
-${LONGOPT_MUTT_ACCOUNTS_REMOTE}: Link to the mutt 'accounts.gpg' file to \
-download\n"
+${LONGOPT_SSH_KEY_PASS}: New SSH key passphrase.\n"
 
 
 function options_check()
@@ -51,9 +47,6 @@ function options_check()
         elif [ "${1}" = "${LONGOPT_SSH_KEY_PASS}" ]; then
             export SSH_KEY_PASS="${2}"
             shift 2
-        elif [ "${1}" = "${LONGOPT_MUTT_ACCOUNTS_REMOTE}" ]; then
-            export MUTT_ACCOUNTS_GPG_REMOTE="${2}"
-            shift 2
         else
             break;
         fi
@@ -67,13 +60,13 @@ function os_check()
     echo "${FUNCNAME}()" | systemd-cat -p debug -t $0
     echo "Checking which OS you are using..."
 
-    if [[ $(uname) != "${REQUIRED_OS_NAME}" ]]; then
-        echo "You don't appear to be using '${REQUIRED_OS_NAME}'! Aborting."
+    if [[ $(uname) != "${TARGET_OS_NAME}" ]]; then
+        echo "You don't appear to be using '${TARGET_OS_NAME}'! Aborting."
         echo "${FUNCNAME}() failure: current OS is not supported by this script" | \
         systemd-cat -p err -t $0
         exit 1
     else
-        echo "You are using '${REQUIRED_OS_NAME}'."
+        echo "You are using '${TARGET_OS_NAME}'."
     fi
 
     if [[ $(which lsb_release &>/dev/null; echo $?) != 0 ]]; then
@@ -82,9 +75,9 @@ function os_check()
         systemd-cat -p err -t $0
         exit 1
     else
-        if lsb_release -ds | grep -q "${REQUIRED_DISTRO_NAME}"; then
+        if lsb_release -ds | grep -q "${TARGET_DISTRO_NAME}"; then
             echo 'Current distribution is: '$(lsb_release -ds)
-            echo "You are using '${REQUIRED_DISTRO_NAME}'."
+            echo "You are using '${TARGET_DISTRO_NAME}'."
         else
             echo "${FUNCNAME}() warning: presumably invalid OS distribution" | \
             systemd-cat -p warning -t $0

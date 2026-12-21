@@ -6,7 +6,7 @@ Set of scripts to easily bring-up system after fresh OS installation.
 
 ## 2. Usage
 
-```
+```bash
 post-install.sh
 A script to set up a freshly installed system.
 	--help, -h: Print help message.
@@ -15,5 +15,4 @@ A script to set up a freshly installed system.
 	--install_kde: Install 'kde-standard'.
 	--key_rw_token: GitHub personal access token to read and write public keys.
 	--ssh_key_pass: New SSH key passphrase (empty by default).
-	--mutt_accounts_remote: Link to the mutt 'accounts.gpg' file to download
 ```
