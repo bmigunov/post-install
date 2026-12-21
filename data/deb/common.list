@@ -9,7 +9,6 @@ pkexec
 aptitude
 composer
 npm
-pipx
 snapd
 flatpak
 python3-pip

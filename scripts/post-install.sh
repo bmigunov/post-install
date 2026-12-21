@@ -153,7 +153,6 @@ function init()
     source $(dirname "$0")"/snap.sh"
     source $(dirname "$0")"/flatpak.sh"
     source $(dirname "$0")"/npm.sh"
-    source $(dirname "$0")"/pipx.sh"
     source $(dirname "$0")"/opt.sh"
     source $(dirname "$0")"/bladerf.sh"
     source $(dirname "$0")"/fonts.sh"
@@ -216,8 +215,6 @@ flatpak_remotes_add
 flatpak_packages_install
 
 npm_packages_install
-
-pipx_packages_install
 
 opt_install
 
