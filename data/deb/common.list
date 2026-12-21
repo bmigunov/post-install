@@ -12,6 +12,7 @@ usb-modeswitch-data
 android-sdk-platform-tools-common
 adb
 fastboot
+qdl
 gpm
 cups
 flashrom
@@ -113,6 +114,7 @@ iat
 mutt
 irssi
 profanity
+translate-shell
 ffmpeg
 mpd
 mpc

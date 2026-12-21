@@ -3,6 +3,16 @@ hyprland
 xdg-desktop-portal-hyprland
 hyprcursor-util
 hyprland-protocols
+hypridle
+hyprland-guiutils
+hyprland-qtutils
+hyprlauncher
+hyprlock
+hyprpaper
+hyprpicker
+hyprpolkitagent
+hyprshutdown
+hyprsunset
 hyprwayland-scanner
 waybar
 mako-notifier
