@@ -18,6 +18,7 @@ cups
 flashrom
 minicom
 bluetooth
+tlp
 libsoapysdr0.8
 soapysdr-tools
 soapysdr-module-bladerf
@@ -78,6 +79,8 @@ shellcheck
 cmake-format
 cscope
 universal-ctags
+neovim
+radare2
 gdb
 strace
 valgrind

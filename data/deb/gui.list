@@ -14,6 +14,7 @@ hyprpolkitagent
 hyprshutdown
 hyprsunset
 hyprwayland-scanner
+uwsm
 waybar
 mako-notifier
 im-config
@@ -35,6 +36,7 @@ sdrangel
 wsjtx
 remmina
 imv
+lsix
 gimp
 inkscape
 darktable
@@ -56,12 +58,14 @@ keepassxc
 thunderbird
 element-desktop
 telegram-desktop
-colobot
 slurp
 grim
 wl-clipboard
 wlogout
 wev
 electrum
+wvkbd
 steam-installer
+prismlauncher
+colobot
 pcsx2
