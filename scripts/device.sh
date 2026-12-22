@@ -29,19 +29,19 @@ function device_setup()
         case $REPLY in
         1)
             git_repo_clone "${LUXDESK_CONFIGS_DELL_G3_REPO_URI}"
-            cp --backup=none -rv "${LXD_SRC_DIR}/bmigunov/luxdesk-configs-dell-g3/sparse/home/user/.config" "${HOME}" | \
+            cp --backup=none -rv "${MIG_SRC_DIR}/bmigunov/luxdesk-configs-dell-g3/sparse/home/user/.config" "${HOME}" | \
             systemd-cat -p info -t $0
 
-            cp -rnv "${LXD_SRC_DIR}/bmigunov/luxdesk-configs-dell-g3/post-install/"* \
+            cp -rnv "${MIG_SRC_DIR}/bmigunov/luxdesk-configs-dell-g3/post-install/"* \
                     $(dirname "$0")'/..'
             break
             ;;
         2)
             git_repo_clone "${LUXDESK_CONFIGS_RYZEN7_DESKTOP_REPO_URI}"
-            cp --backup=none -rv "${LXD_SRC_DIR}/bmigunov/luxdesk-configs-ryzen7-desktop/sparse/home/user/.config" "${HOME}" | \
+            cp --backup=none -rv "${MIG_SRC_DIR}/bmigunov/luxdesk-configs-ryzen7-desktop/sparse/home/user/.config" "${HOME}" | \
             systemd-cat -p info -t $0
 
-            cp -rnv "${LXD_SRC_DIR}/bmigunov/luxdesk-configs-ryzen7-desktop/post-install/"* \
+            cp -rnv "${MIG_SRC_DIR}/bmigunov/luxdesk-configs-ryzen7-desktop/post-install/"* \
                     $(dirname "$0")'/..'
             break
             ;;

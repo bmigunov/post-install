@@ -9,11 +9,11 @@ function configs_install()
     echo "Installing LuxDesk configs..."
 
     cp --backup=none -rv \
-       "${LXD_SRC_DIR}/bmigunov/luxdesk-configs/sparse/home/user/.config" "${HOME}" | \
+       "${MIG_SRC_DIR}/bmigunov/luxdesk-configs/sparse/home/user/.config" "${HOME}" | \
        systemd-cat -p info -t $0
 
     sudo cp --backup=none -rv \
-            "${LXD_SRC_DIR}/bmigunov/luxdesk-configs/sparse/etc/ly" "/etc" | \
+            "${MIG_SRC_DIR}/bmigunov/luxdesk-configs/sparse/etc/ly" "/etc" | \
     systemd-cat -p info -t $0
 
     touch "${XDG_CONFIG_HOME}/dosbox/dosbox.conf"

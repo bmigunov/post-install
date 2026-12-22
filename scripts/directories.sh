@@ -12,47 +12,51 @@
 function directories_create()
 {
     echo "${FUNCNAME}()" | systemd-cat -p debug -t $0
-    echo "Creating LXD directories..."
+    echo "Creating MIG directories..."
 
-    mkdir -p -v "${LXD_STORAGE_DIR}/Audio" "${LXD_STORAGE_DIR}/Documents" \
-                "${LXD_STORAGE_DIR}/Downloads" "${LXD_STORAGE_DIR}/Torrents" \
-                "${LXD_STORAGE_DIR}/Games" "${LXD_STORAGE_DIR}/Video" \
-                "${LXD_STORAGE_DIR}/Workspace" "${LXD_STORAGE_DIR}/Pictures"
+    if [ "${MIG_STORAGE_DIR}" ]; then
+        mkdir -p -v "${MIG_STORAGE_DIR}/Audio" "${MIG_STORAGE_DIR}/Documents" \
+                    "${MIG_STORAGE_DIR}/Downloads"
+                    "${MIG_STORAGE_DIR}/Torrents" "${MIG_STORAGE_DIR}/Games" \
+                    "${MIG_STORAGE_DIR}/Video" "${MIG_STORAGE_DIR}/Workspace" \
+                    "${MIG_STORAGE_DIR}/Pictures"
 
-    ln -s "${LXD_STORAGE_DIR}/Audio" "${LXD_AUDIO_DIR}"
-    ln -s "${LXD_STORAGE_DIR}/Documents" "${LXD_DOCS_DIR}"
-    ln -s "${LXD_STORAGE_DIR}/Downloads" "${LXD_DL_DIR}"
-    ln -s "${LXD_STORAGE_DIR}/Torrents" "${LXD_TORRENTS_DIR}"
-    ln -s "${LXD_STORAGE_DIR}/Games" "${LXD_GAMES_DIR}"
-    ln -s "${LXD_STORAGE_DIR}/Video" "${LXD_VIDEO_DIR}"
-    ln -s "${LXD_STORAGE_DIR}/Workspace" "${LXD_WORKSPACE_DIR}"
-    ln -s "${LXD_STORAGE_DIR}/Pictures" "${LXD_PICTURES_DIR}"
+        ln -s "${MIG_STORAGE_DIR}/Audio" "${MIG_AUDIO_DIR}"
+        ln -s "${MIG_STORAGE_DIR}/Documents" "${MIG_DOCS_DIR}"
+        ln -s "${MIG_STORAGE_DIR}/Downloads" "${MIG_DL_DIR}"
+        ln -s "${MIG_STORAGE_DIR}/Torrents" "${MIG_TORRENTS_DIR}"
+        ln -s "${MIG_STORAGE_DIR}/Games" "${MIG_GAMES_DIR}"
+        ln -s "${MIG_STORAGE_DIR}/Video" "${MIG_VIDEO_DIR}"
+        ln -s "${MIG_STORAGE_DIR}/Workspace" "${MIG_WORKSPACE_DIR}"
+        ln -s "${MIG_STORAGE_DIR}/Pictures" "${MIG_PICTURES_DIR}"
+    fi
+
     ln -s "/opt/${CURRENT_USER}" "${HOME}/.local/opt"
 
-    mkdir -p -v "${LXD_MUSIC_DIR}" "${LXD_AUDIO_REC_DIR}" \
-                "${LXD_PODCASTS_DIR}" "${LXD_VOICE_MSG_DIR}" \
-                "${LXD_SOUNDS_DIR}" "${LXD_JOB_DOCS_DIR}" \
-                "${LXD_OBSIDIAN_VAULTS_DIR}" "${LXD_BOOKS_DIR}" \
-                "${LXD_TELEGRAM_DL_DIR}" "${LXD_TORRENT_DL_DIR}" \
-                "${LXD_MOVIES_TORRENTS_DIR}" "${LXD_SERIES_TORRENTS_DIR}" \
-                "${LXD_MUSIC_TORRENTS_DIR}" "${LXD_BOOKS_TORRENTS_DIR}" \
-                "${LXD_GAMES_TORRENTS_DIR}" "${LXD_NES_GAMES_DIR}" \
-                "${LXD_SEGA_GAMES_DIR}" "${LXD_SNES_GAMES_DIR}" \
-                "${LXD_N64_GAMES_DIR}" "${LXD_PS_GAMES_DIR}" \
-                "${LXD_PS2_GAMES_DIR}" "${LXD_XBOX_GAMES_DIR}" \
-                "${LXD_PS3_GAMES_DIR}" "${LXD_XBOX360_GAMES_DIR}" \
-                "${LXD_ZX_SPECTRUM_GAMES_DIR}" "${LXD_DOS_GAMES_DIR}" \
-                "${LXD_WIN_GAMES_DIR}" "${LXD_SAVED_VIDEOS_DIR}" \
-                "${LXD_PERSONAL_VIDEOS_DIR}" "${LXD_MOVIES_DIR}" \
-                "${LXD_SERIES_DIR}" "${LXD_SHOTCUT_DIR}" \
-                "${LXD_JOB_WORKSPACE_DIR}" "${LXD_GHIDRA_DIR}" \
-                "${LXD_ANDROID_STUDIO_SDK_DIR}" \
-                "${LXD_ANDROID_STUDIO_PROJECTS_DIR}" "${LXD_SRC_DIR}" \
-                "${LXD_VAR_DIR}" "${LXD_LOG_DIR}" "${LXD_IMG_DIR}" \
-                "${LXD_BACKUP_DIR}" "${LXD_ARTWORK_DIR}" "${LXD_GIF_DIR}" \
-                "${LXD_PHOTOS_DIR}" "${LXD_SAVED_PICTURES_DIR}" \
-                "${LXD_SCREENSHOTS_DIR}" "${LXD_WALLPAPERS_DIR}" \
-                "${LXD_PIC_ASSETS_DIR}" "${LXD_STEAMLIB_STORAGE_DIR}"
+    mkdir -p -v "${MIG_MUSIC_DIR}" "${MIG_AUDIO_REC_DIR}" \
+                "${MIG_PODCASTS_DIR}" "${MIG_VOICE_MSG_DIR}" \
+                "${MIG_SOUNDS_DIR}" "${MIG_JOB_DOCS_DIR}" \
+                "${MIG_OBSIDIAN_VAULTS_DIR}" "${MIG_BOOKS_DIR}" \
+                "${MIG_TELEGRAM_DL_DIR}" "${MIG_TORRENT_DL_DIR}" \
+                "${MIG_MOVIES_TORRENTS_DIR}" "${MIG_SERIES_TORRENTS_DIR}" \
+                "${MIG_MUSIC_TORRENTS_DIR}" "${MIG_BOOKS_TORRENTS_DIR}" \
+                "${MIG_GAMES_TORRENTS_DIR}" "${MIG_NES_GAMES_DIR}" \
+                "${MIG_SEGA_GAMES_DIR}" "${MIG_SNES_GAMES_DIR}" \
+                "${MIG_N64_GAMES_DIR}" "${MIG_PS_GAMES_DIR}" \
+                "${MIG_PS2_GAMES_DIR}" "${MIG_XBOX_GAMES_DIR}" \
+                "${MIG_PS3_GAMES_DIR}" "${MIG_XBOX360_GAMES_DIR}" \
+                "${MIG_ZX_SPECTRUM_GAMES_DIR}" "${MIG_DOS_GAMES_DIR}" \
+                "${MIG_WIN_GAMES_DIR}" "${MIG_SAVED_VIDEOS_DIR}" \
+                "${MIG_PERSONAL_VIDEOS_DIR}" "${MIG_MOVIES_DIR}" \
+                "${MIG_SERIES_DIR}" "${MIG_SHOTCUT_DIR}" \
+                "${MIG_JOB_WORKSPACE_DIR}" "${MIG_GHIDRA_DIR}" \
+                "${MIG_ANDROID_STUDIO_SDK_DIR}" \
+                "${MIG_ANDROID_STUDIO_PROJECTS_DIR}" "${MIG_SRC_DIR}" \
+                "${MIG_VAR_DIR}" "${MIG_LOG_DIR}" "${MIG_IMG_DIR}" \
+                "${MIG_BACKUP_DIR}" "${MIG_ARTWORK_DIR}" "${MIG_GIF_DIR}" \
+                "${MIG_PHOTOS_DIR}" "${MIG_SAVED_PICTURES_DIR}" \
+                "${MIG_SCREENSHOTS_DIR}" "${MIG_WALLPAPERS_DIR}" \
+                "${MIG_PIC_ASSETS_DIR}" "${MIG_STEAMLIB_STORAGE_DIR}"
 
     mkdir -p -v "${XDG_DATA_HOME}/gnupg" "${XDG_DATA_HOME}/gradle" \
                 "${XDG_DATA_HOME}/go" "${XDG_DATA_HOME}/android" \
