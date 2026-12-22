@@ -1,7 +1,8 @@
-git@github.com:Nuand/bladeRF.git https://github.com/Nuand/bladeRF.git
 git@github.com:magicmonty/bash-git-prompt.git https://github.com/magicmonty/bash-git-prompt.git
 git@github.com:bmigunov/luxdesk-configs.git https://github.com/bmigunov/mig-configs.git
 git@github.com:bmigunov/post-install.git https://github.com/bmigunov/post-install.git
 git@github.com:b3nj5m1n/xdg-ninja.git https://github.com/b3nj5m1n/xdg-ninja.git
 git@github.com:junegunn/vim-plug.git https://github.com/junegunn/vim-plug.git
-git@github.com:fairyglade/ly.git https://github.com/fairyglade/ly.git
+git@codeberg.org/fairyglade/ly.git https://codeberg.org/fairyglade/ly.git
+git@github.com:Sergeydigl3/zapret-discord-youtube-rust.git https://github.com/Sergeydigl3/zapret-discord-youtube-rust.git
+git@github.com:paul-nameless/tg.git https://github.com/paul-nameless/tg.git
