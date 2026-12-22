@@ -41,8 +41,14 @@ pipewire
 wireplumber
 dkms
 brightnessctl
+fwupd
 apt-file
 aptitude
+containerd.io
+docker-ce
+docker-ce-cli
+docker-buildx-plugin
+docker-compose-plugin
 sysstat
 btop
 fastfetch
@@ -101,6 +107,7 @@ aircrack-ng
 hydra
 dsniff
 mitmproxy
+dnscrypt-proxy
 aspell
 aspell-ru
 aspell-en
