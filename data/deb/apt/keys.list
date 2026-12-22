@@ -1,2 +1,3 @@
-https://download.docker.com/linux/debian/gpg docker.gpg
-https://packages.adoptium.net/artifactory/api/gpg/key/public adoptium.gpg
+https://download.docker.com/linux/debian/gpg docker.asc
+https://cli.github.com/packages/githubcli-archive-keyring.gpg githubcli-archive-keyring.gpg
+https://codeberg.org/api/packages/GramEditor/debian/repository.key forgejo-GramEditor.asc

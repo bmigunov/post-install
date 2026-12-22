@@ -10,9 +10,7 @@
 
 
 APT_KEYS_LIST_PATH=$(dirname "$0")"/../data/deb/apt/keys.list"
-APT_KEYRING_LIST_PATH=$(dirname "$0")"/../data/deb/apt/keyring.list"
-
-KEYRINGS_DIR="/usr/share/keyrings"
+KEYRINGS_DIR="/etc/apt/keyrings"
 
 
 function apt_keys_add()
@@ -21,29 +19,17 @@ function apt_keys_add()
     echo "Adding apt keys from given list..."
 
     while read -a KEY; do
-        echo "Adding repository signing key..."
-        wget -qO - "${KEY[0]}" | gpg --dearmor | \
-        sudo tee /etc/apt/trusted.gpg.d/"${KEY[1]}" 1&>/dev/null
-    done <"${APT_KEYS_LIST_PATH}"
-}
+        echo "Fetching repository signing keys..."
 
-function apt_keyring_append()
-{
-    echo "${FUNCNAME}()" | systemd-cat -p debug -t $0
-    echo "Adding apt keyrings from given list..."
-
-    while read -a KEYRING_REMOTE; do
-        echo "Fetching repository signing keyring..."
-
-        if [ "${KEYRING_REMOTE[1]}" = "-" ]; then
+        if [ "${KEY[1]}" = "-" ]; then
             sudo wget --no-check-certificate --content-disposition -P \
-                      "${KEYRINGS_DIR}" "${KEYRING_REMOTE[0]}"
+                      "${KEYRINGS_DIR}" "${KEY[0]}"
         else
             sudo wget --no-check-certificate --content-disposition \
-                      -O "${KEYRINGS_DIR}/${KEYRING_REMOTE[1]}" \
-                      "${KEYRING_REMOTE[0]}"
+                      -O "${KEYRINGS_DIR}/${KEY[1]}" \
+                      "${KEY[0]}"
         fi
-    done <"${APT_KEYRING_LIST_PATH}"
+    done <"${APT_KEYS_LIST_PATH}"
 }
 
 function system_update()
@@ -64,8 +50,9 @@ function apt_setup()
     echo "${FUNCNAME}()" | systemd-cat -p debug -t $0
     echo "Setting up apt packet manager..."
 
+    sudo apt modernize-sources
+
     apt_keys_add
-    apt_keyring_append
 
     system_update
 }
