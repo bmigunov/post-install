@@ -34,6 +34,7 @@ nfs-common
 cifs-utils
 testdisk
 rsync
+syncthing
 ncdu
 pipewire
 wireplumber
@@ -71,6 +72,8 @@ autoconf-archive
 cmake
 ninja-build
 clangd
+gopls
+debian-lsp
 shellcheck
 cmake-format
 cscope

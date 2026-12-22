@@ -29,7 +29,10 @@ meld
 dosbox
 wine
 wireshark
+chirp
 gnuradio
+sdrangel
+wsjtx
 remmina
 imv
 gimp
@@ -61,3 +64,4 @@ wlogout
 wev
 electrum
 steam-installer
+pcsx2
