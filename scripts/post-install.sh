@@ -179,7 +179,6 @@ init
 
 directories_create
 
-
 if [ -n "${SSH_KEY_PASS}" ]; then
     ssh-keygen -q -f ~/.ssh/main -N "${SSH_KEY_PASS}"
     if [ -n "${GITHUB_KEY_RW_TOKEN}" ]; then
@@ -188,7 +187,6 @@ if [ -n "${SSH_KEY_PASS}" ]; then
 fi
 ssh-add "${HOME}/.ssh/main"
 
-curl -s "https://get.sdkman.io" | bash
 rm -v "${HOME}/.zshrc"
 
 sources_get
