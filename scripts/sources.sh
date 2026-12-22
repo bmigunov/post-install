@@ -4,7 +4,7 @@
 #   Bogdan Migunov <bogdanmigunov@yandex.ru>
 #
 # Description:
-#   Set of scripts to install binaries from source.
+#   Set of scripts to install binaries from source code.
 
 
 
