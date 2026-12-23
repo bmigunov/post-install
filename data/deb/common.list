@@ -55,6 +55,7 @@ fastfetch
 libpam-systemd
 polkitd
 pkexec
+psmisc
 u-boot-tools
 binutils
 gcc
@@ -94,6 +95,7 @@ subversion
 tig
 gh
 linux-headers-amd64
+linux-source
 libncurses-dev
 libncurses6
 libncursesw6
@@ -117,6 +119,7 @@ links
 tmux
 gpg-agent
 mc
+lz4
 7zip
 rar
 unrar
