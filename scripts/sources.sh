@@ -39,5 +39,6 @@ function sources_get()
         done <"${GUI_LIST}"
     fi
 
-    wget --content-disposition -P "${MIG_SRC_DIR}"/ms-sys "https://sourceforge.net/projects/ms-sys/files/ms-sys%20stable/2.8.0/ms-sys-2.8.0.tar.gz/download"
+    mkdir -pv "${MIG_SRC_DIR}/ms-sys"
+    wget --content-disposition -P "${MIG_SRC_DIR}/ms-sys" "https://sourceforge.net/projects/ms-sys/files/ms-sys%20stable/2.8.0/ms-sys-2.8.0.tar.gz/download"
 }
