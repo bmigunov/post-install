@@ -38,6 +38,8 @@ else
 
         sed -i '/Components: /s/$/ contrib non-free/' "/etc/apt/sources.list.d/debian.sources"
 
+        dpkg --add-architecture i386
+
         apt-get update
         apt-get -y dist-upgrade
         apt-get -y install sudo network-manager neovim ssh git curl gpg dracut
