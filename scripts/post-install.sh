@@ -155,7 +155,6 @@ function init()
     source $(dirname "$0")"/fonts.sh"
     source $(dirname "$0")"/systemd.sh"
     source $(dirname "$0")"/mime.sh"
-    source $(dirname "$0")"/device.sh"
     source $(dirname "$0")"/locales.sh"
 
     tabs 4
@@ -187,8 +186,6 @@ if [ -n "${SSH_KEY_PASS}" ]; then
 fi
 ssh-add "${HOME}/.ssh/main"
 
-rm -v "${HOME}/.zshrc"
-
 sources_get
 configs_install
 
@@ -209,7 +206,13 @@ systemd_setup
 
 mime_types_setup
 
-device_setup
+touch "${XDG_CACHE_HOME}/mpd/tag_cache"
+touch "${XDG_CACHE_HOME}/mpd/sticker.sql"
+touch "${XDG_STATE_HOME}/mpd-state"
+
+wget "https://deno.land/install.sh"
+DENO_INSTALL="${HOME}/.local/opt/deno" ./install.sh
+rm install.sh
 
 sudo sensors-detect
 
