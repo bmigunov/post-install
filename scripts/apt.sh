@@ -50,8 +50,6 @@ function apt_setup()
     echo "${FUNCNAME}()" | systemd-cat -p debug -t $0
     echo "Setting up apt packet manager..."
 
-    sudo apt modernize-sources
-
     apt_keys_add
 
     system_update
