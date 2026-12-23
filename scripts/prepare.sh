@@ -23,13 +23,13 @@ else
 
         apt modernize-sources
 
-        wget -O "/home/${TARGET_USER}/.profile" --content-disposition "https://raw.githubusercontent.com/bmigunov/mig-configs/refs/heads/master/sparse/home/user/.profile"
-        wget -O "/home/${TARGET_USER}/.bashrc" --content-disposition "https://raw.githubusercontent.com/bmigunov/mig-configs/refs/heads/master/sparse/home/user/.bashrc"
-        wget -O "/home/${TARGET_USER}/.bash_logout" --content-disposition "https://raw.githubusercontent.com/bmigunov/mig-configs/refs/heads/master/sparse/home/user/.bash_logout"
-        wget -O "/home/${TARGET_USER}/.config/bash" --content-disposition "https://raw.githubusercontent.com/bmigunov/mig-configs/refs/heads/master/sparse/home/user/.config/bash/bash_aliases"
-        wget -O "/home/${TARGET_USER}/.config/dircolors" --content-disposition "https://raw.githubusercontent.com/bmigunov/mig-configs/refs/heads/master/sparse/home/user/.config/dircolors"
-        wget -O "/etc/profile.d/xdg-home-path.sh" --content-disposition "https://raw.githubusercontent.com/bmigunov/mig-configs/refs/heads/master/sparse/etc/profile.d/xdg-home-path.sh"
-        wget -O "/etc/sudoers.d/disable_admin_flag" --content-disposition "https://raw.githubusercontent.com/bmigunov/mig-configs/refs/heads/master/sparse/etc/sudoers.d/disable_admin_flag"
+        wget -O "/home/${TARGET_USER}/.profile" --content-disposition "https://raw.githubusercontent.com/bmigunov/mig-configs/refs/heads/thinkpad/sparse/home/user/.profile"
+        wget -O "/home/${TARGET_USER}/.bashrc" --content-disposition "https://raw.githubusercontent.com/bmigunov/mig-configs/refs/heads/thinkpad/sparse/home/user/.bashrc"
+        wget -O "/home/${TARGET_USER}/.bash_logout" --content-disposition "https://raw.githubusercontent.com/bmigunov/mig-configs/refs/heads/thinkpad/sparse/home/user/.bash_logout"
+        wget -O "/home/${TARGET_USER}/.config/bash" --content-disposition "https://raw.githubusercontent.com/bmigunov/mig-configs/refs/heads/thinkpad/sparse/home/user/.config/bash/bash_aliases"
+        wget -O "/home/${TARGET_USER}/.config/dircolors" --content-disposition "https://raw.githubusercontent.com/bmigunov/mig-configs/refs/heads/thinkpad/sparse/home/user/.config/dircolors"
+        wget -O "/etc/profile.d/xdg-home-path.sh" --content-disposition "https://raw.githubusercontent.com/bmigunov/mig-configs/refs/heads/thinkpad/sparse/etc/profile.d/xdg-home-path.sh"
+        wget -O "/etc/sudoers.d/disable_admin_flag" --content-disposition "https://raw.githubusercontent.com/bmigunov/mig-configs/refs/heads/thinkpad/sparse/etc/sudoers.d/disable_admin_flag"
         wget -O "/etc/sudoers.d/local-path" --content-disposition "https://raw.githubusercontent.com/bmigunov/mig-configs/refs/heads/thinkpad/sparse/etc/sudoers.d/local-path"
         mkdir -p -v "/etc/dracut.conf.d"
         wget -O "/etc/dracut.conf.d/compression.conf" --content-disposition "https://raw.githubusercontent.com/bmigunov/mig-configs/refs/heads/thinkpad/sparse/etc/dracut.conf.d/compression.conf"
