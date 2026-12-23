@@ -59,7 +59,23 @@ else
 
         chown -R "${TARGET_USER}":"${TARGET_USER}" "/home/${TARGET_USER}"
 
-        systemctl reboot
+        while [ true ]; do
+            read -p "Would you like to reboot your system? [y/n]: "
+            case $REPLY in
+            [Yy] )
+                echo "Trying to reboot system..."
+                systemctl reboot
+                break
+                ;;
+            [Nn] )
+                echo "It is recommended to reboot your system after post-install script execution"
+                exit 0
+                ;;
+            * )
+                echo "Wrong answer"
+                ;;
+            esac
+        done
     else
         echo "User not found"
     fi
