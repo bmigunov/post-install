@@ -6,3 +6,9 @@ git@github.com:junegunn/vim-plug.git https://github.com/junegunn/vim-plug.git
 git@codeberg.org/fairyglade/ly.git https://codeberg.org/fairyglade/ly.git
 git@github.com:Sergeydigl3/zapret-discord-youtube-rust.git https://github.com/Sergeydigl3/zapret-discord-youtube-rust.git
 git@github.com:paul-nameless/tg.git https://github.com/paul-nameless/tg.git
+git@gitflic.ru:elron-tech/elbear_arduino_bsp.git https://gitflic.ru/project/elron-tech/elbear_arduino_bsp.git
+git@gitflic.ru:elron-tech/elbear_fw_bootloader.git https://gitflic.ru/project/elron-tech/elbear_fw_bootloader.git
+git@gitflic.ru:mikron-mik32/mik32-uploader.git https://gitflic.ru/project/mikron-mik32/mik32-uploader.git
+git@gitflic.ru:mikron-mik32/framework-mik32v2-sdk.git https://gitflic.ru/project/mikron-mik32/framework-mik32v2-sdk.git
+git@gitflic.ru:mikron-mik32/mik32-examples.git https://gitflic.ru/project/mikron-mik32/mik32-examples.git
+git@gitflic.ru:mikron-mik32/mik32-freertos.git https://gitflic.ru/project/mikron-mik32/mik32-freertos.git
