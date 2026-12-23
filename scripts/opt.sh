@@ -22,12 +22,12 @@ function opt_fetch()
     wget --content-disposition -P "${LOCAL_OPT_DIR}" "${1}"
 }
 
-function opt_extract()
+function opt_extract_install()
 {
     OPT_FILES="${LOCAL_OPT_DIR}"/*
 
     echo "${FUNCNAME}()" | systemd-cat -p debug -t $0
-    echo "Extracting opt applications..."
+    echo "Extracting/installing opt applications..."
 
     for OPT_FILE in ${OPT_FILES}; do
         OPT_FILENAME=$(basename "${OPT_FILE}")
@@ -62,10 +62,16 @@ function opt_extract()
                 mkdir -p -v "${LOCAL_OPT_DIR}"/"${APPNAME}"
                 7z x -tzip -o"${LOCAL_OPT_DIR}"/"${APPNAME}" "${OPT_FILE}"
             fi
+        elif file --mime-type "${OPT_FILE}" | grep "${MIME_TYPE_X_PIE_EXEC}"; then
+            chmod 755 "${OPT_FILE}"
+            sudo mv "${OPT_FILE}" "/usr/local/bin"
+        elif file --mime-type "${OPT_FILE}" | grep "${MIME_TYPE_X_EXEC}"; then
+            chmod 755 "${OPT_FILE}"
+            sudo mv "${OPT_FILE}" "/usr/local/bin"
         else
-            echo "${FUNCNAME}() warning: unknown archive type" | \
+            echo "${FUNCNAME}() warning: unknown file type" | \
             systemd-cat -p warning -t $0
-            echo "Unknown archive type. Skipping without extraction"
+            echo "Unknown file type. Skipping without extraction/installation"
         fi
 
         rm -f "${OPT_FILE}"
@@ -96,5 +102,5 @@ function opt_install()
         done
     fi
 
-    opt_extract
+    opt_extract_install
 }
