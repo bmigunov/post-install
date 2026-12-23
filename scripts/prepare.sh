@@ -42,10 +42,11 @@ else
 
         apt-get update
         apt-get -y dist-upgrade
-        apt-get -y install sudo network-manager neovim ssh git curl gpg dracut
+        apt-get -y install sudo network-manager neovim ssh git curl gpg dracut lz4
         apt-get -y purge ifupdown
         apt-get -y purge ifupdown2
         apt-get -y purge initramfs-tools
+        apt-get -y purge nano
         apt-get -y autoremove
         apt-get clean
 
