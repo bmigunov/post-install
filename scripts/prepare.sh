@@ -50,12 +50,13 @@ else
         apt-get -y autoremove
         apt-get clean
 
-        systemctl --system disable networking
         systemctl --system disable systemd-networkd
 
         usermod -a -G sudo "${TARGET_USER}"
 
         rm -v /etc/apt/sources.list~ /var/lib/apt/cdroms.list~
+
+        echo '' > /etc/network/interfaces
 
         chown -R "${TARGET_USER}":"${TARGET_USER}" "/home/${TARGET_USER}"
 
@@ -68,7 +69,7 @@ else
                 break
                 ;;
             [Nn] )
-                echo "It is recommended to reboot your system after post-install script execution"
+                echo "It is recommended to reboot your system."
                 exit 0
                 ;;
             * )
