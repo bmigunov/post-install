@@ -18,7 +18,6 @@ cups
 flashrom
 minicom
 bluetooth
-tlp
 libsoapysdr0.8
 soapysdr-tools
 soapysdr-module-bladerf
@@ -40,6 +39,7 @@ ncdu
 pipewire
 wireplumber
 dkms
+ddcutil
 brightnessctl
 fwupd
 apt-file
