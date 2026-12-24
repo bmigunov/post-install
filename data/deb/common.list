@@ -72,6 +72,7 @@ bc
 jq
 dh-autoreconf
 pkgconf
+debhelper
 meson
 make
 automake
@@ -84,8 +85,10 @@ gopls
 debian-lsp
 shellcheck
 cmake-format
+gettext
 cscope
 universal-ctags
+markdown
 neovim
 radare2
 gdb
@@ -138,3 +141,13 @@ ncmpcpp
 playerctl
 ca-certificates
 cataclysm-dda-curses
+libiniparser-dev
+libnotify-dev
+libmpdclient-dev
+libpam0g-dev
+libpipewire-0.3-dev
+libdrm-dev
+libpixman-1-dev
+libhyprutils-dev
+libhyprtoolkit-dev
+libdw-dev
