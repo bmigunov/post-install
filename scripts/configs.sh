@@ -13,8 +13,6 @@ function configs_install()
 
     cp --backup=none -rv "sparse/home/user/.config" "${HOME}" | \
     systemd-cat -p info -t $0
-    sudo cp --backup=none -rv "sparse/etc/ly" "/etc" | \
-    systemd-cat -p info -t $0
 
     popd
 
