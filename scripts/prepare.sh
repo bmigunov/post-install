@@ -33,6 +33,10 @@ else
         wget -O "/etc/sudoers.d/local-path" --content-disposition "https://raw.githubusercontent.com/bmigunov/mig-configs/refs/heads/thinkpad/sparse/etc/sudoers.d/local-path"
         mkdir -p -v "/etc/dracut.conf.d"
         wget -O "/etc/dracut.conf.d/compression.conf" --content-disposition "https://raw.githubusercontent.com/bmigunov/mig-configs/refs/heads/thinkpad/sparse/etc/dracut.conf.d/compression.conf"
+        mkdir -pv "/etc/apt/sources.list.d/docker.sources"
+        wget -O "/etc/apt/sources.list.d/docker.sources" --content-disposition "https://raw.githubusercontent.com/bmigunov/mig-configs/refs/heads/thinkpad/sparse/etc/apt/sources.list.d/docker.sources"
+        wget -O "/etc/apt/sources.list.d/github-cli.sources" --content-disposition "https://raw.githubusercontent.com/bmigunov/mig-configs/refs/heads/thinkpad/sparse/etc/apt/sources.list.d/github-cli.sources"
+        wget -O "/etc/apt/sources.list.d/gram.sources" --content-disposition "https://raw.githubusercontent.com/bmigunov/mig-configs/refs/heads/thinkpad/sparse/etc/apt/sources.list.d/gram.sources"
 
         touch /home/"${TARGET_USER}"/.local/share/bash/history
 
